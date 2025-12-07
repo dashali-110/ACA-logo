@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>لوگوی ACA ترکیبی</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #1a1a2e, #0f3460);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    canvas {
+      border-radius: 16px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="logo" width="700" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById("logo");
+    const ctx = canvas.getContext("2d");
+
+    // پس‌زمینه
+    const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    bg.addColorStop(0, "#1a1a2e");
+    bg.addColorStop(1, "#16213e");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // المان گرافیکی بالا (الهام از شکل آبی و فیروزه‌ای)
+    ctx.beginPath();
+    ctx.moveTo(300, 80);
+    ctx.lineTo(350, 40);
+    ctx.lineTo(400, 80);
+    ctx.quadraticCurveTo(350, 130, 300, 80);
+    const shapeGradient = ctx.createLinearGradient(300, 40, 400, 130);
+    shapeGradient.addColorStop(0, "#00c9ff");
+    shapeGradient.addColorStop(1, "#92fe9d");
+    ctx.fillStyle = shapeGradient;
+    ctx.fill();
+
+    // ACA با فونت گرد و مینیمال
+    ctx.font = "bold 100px Arial Rounded MT Bold";
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.fillText("ACA", canvas.width / 2, 220);
+
+    // ACA با فونت زاویه‌دار و مدرن، به صورت سایه
+    ctx.font = "bold 100px Impact";
+    ctx.fillStyle = "rgba(0,255,255,0.2)";
+    ctx.fillText("ACA", canvas.width / 2 + 4, 224);
+
+    // نام فارسی برند زیر لوگو
+    ctx.font = "bold 36px Tahoma";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("آوید کارو آماتیس", canvas.width / 2, 320);
+  </script>
+</body>
+</html>

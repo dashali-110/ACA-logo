@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>ACA Logo – آوید کارو آماتیس</title>
+  <style>
+    body { margin:0; background:#0b0f2a; display:flex; justify-content:center; align-items:center; height:100vh; }
+    canvas { border-radius:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  </style>
+</head>
+<body>
+  <canvas id="logo" width="900" height="600"></canvas>
+
+  <script>
+    const canvas = document.getElementById('logo');
+    const ctx = canvas.getContext('2d');
+
+    // Helpers
+    const gold = '#D8B26E';
+    const amethyst = '#7D3AC1';
+    const deepBlue = '#0F4C81';
+    const white = '#ffffff';
+
+    function gradientBG() {
+      const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      g.addColorStop(0, '#3e1a72');    // deep purple
+      g.addColorStop(0.5, '#223d86');  // royal blue
+      g.addColorStop(1, '#0a2b5c');    // deep blue
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // subtle vignette
+      const vg = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 50, canvas.width/2, canvas.height/2, 420);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(0,0,0,0.25)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+    }
+
+    function glossyRing() {
+      // soft glow oval behind logo
+      ctx.save();
+      ctx.translate(0, 20);
+      const rg = ctx.createRadialGradient(450, 260, 40, 450, 260, 240);
+      rg.addColorStop(0, 'rgba(255,255,255,0.18)');
+      rg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.ellipse(450, 260, 300, 150, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLeaf(x, y, scale=1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      // leaf shape (gold outline, amethyst fill accent)
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(35, -30, 75, -40, 110, -10);
+      ctx.bezierCurveTo(75, 20, 35, 30, 0, 0);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(125,58,193,0.35)'; // amethyst tint
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = gold;
+      ctx.stroke();
+
+      // vein
+      ctx.beginPath();
+      ctx.moveTo(10, -2);
+      ctx.quadraticCurveTo(60, -5, 95, -15);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawBrush(x, y, scale=1, angle=0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.scale(scale, scale);
+
+      // handle
+      ctx.beginPath();
+      ctx.roundRect(-12, -120, 24, 140, 12);
+      const hg = ctx.createLinearGradient(0, -120, 0, 20);
+      hg.addColorStop(0, '#b38945');
+      hg.addColorStop(0.5, gold);
+      hg.addColorStop(1, '#e3c78a');
+      ctx.fillStyle = hg;
+      ctx.fill();
+      ctx.strokeStyle = '#9a7a3d';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // ferrule (metal part)
+      ctx.beginPath();
+      ctx.roundRect(-16, -140, 32, 22, 8);
+      const fg = ctx.createLinearGradient(0, -140, 0, -118);
+      fg.addColorStop(0, '#b7a8ff');
+      fg.addColorStop(1, amethyst);
+      ctx.fillStyle = fg;
+      ctx.fill();
+      ctx.strokeStyle = '#5a2a9c';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // bristles
+      ctx.beginPath();
+      ctx.moveTo(-22, -160);
+      ctx.quadraticCurveTo(0, -172, 22, -160);
+      ctx.quadraticCurveTo(0, -150, -22, -160);
+      ctx.closePath();
+      const bg = ctx.createLinearGradient(-22, -160, 22, -160);
+      bg.addColorStop(0, '#6b5cae');
+      bg.addColorStop(1, '#a387e1');
+      ctx.fillStyle = bg;
+      ctx.fill();
+
+      // bristle lines
+      ctx.strokeStyle = '#4e3b8f';
+      ctx.lineWidth = 1.2;
+      for (let i = -18; i <= 18; i += 6) {
+        ctx.beginPath();
+        ctx.moveTo(i, -160);
+        ctx.quadraticCurveTo(i * 0.8, -165, i, -155);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawACA() {
+      ctx.save();
+      ctx.translate(130, 150);
+
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      // Left A (organic curves, gold stroke with amethyst shadow)
+      ctx.save();
+      // shadow
+      ctx.beginPath();
+      ctx.moveTo(40, 220);
+      ctx.bezierCurveTo(60, 80, 120, 40, 180, 220);
+      ctx.bezierCurveTo(150, 190, 120, 180, 90, 200);
+      ctx.strokeStyle = 'rgba(125,58,193,0.35)';
+      ctx.lineWidth = 12;
+      ctx.stroke();
+
+      // main stroke
+      ctx.beginPath();
+      ctx.moveTo(40, 220);
+      ctx.bezierCurveTo(60, 80, 120, 40, 180, 220);
+      ctx.moveTo(80, 160);
+      ctx.bezierCurveTo(110, 150, 130, 150, 160, 160);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 8;
+      ctx.stroke();
+      ctx.restore();
+
+      // botanical accent near Left A
+      drawLeaf(70, 120, 0.9);
+
+      // C (center, gold with amethyst inner accent)
+      ctx.save();
+      // inner accent
+      ctx.beginPath();
+      ctx.arc(290, 180, 70, 0.65 * Math.PI, 1.85 * Math.PI);
+      ctx.strokeStyle = amethyst;
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      // main C
+      ctx.beginPath();
+      ctx.arc(290, 180, 80, 0.75 * Math.PI, 1.75 * Math.PI);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 9;
+      ctx.stroke();
+      ctx.restore();
+
+      // Right A (makeup brush as right stem)
+      ctx.save();
+      // left stroke of A
+      ctx.beginPath();
+      ctx.moveTo(380, 240);
+      ctx.bezierCurveTo(420, 90, 480, 60, 540, 240);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 8;
+      ctx.stroke();
+
+      // crossbar
+      ctx.beginPath();
+      ctx.moveTo(430, 180);
+      ctx.quadraticCurveTo(465, 170, 500, 180);
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 7;
+      ctx.stroke();
+
+      // brush as right stem
+      drawBrush(540, 240, 0.9, -Math.PI / 2.05);
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function drawPersianName() {
+      // brand name: آوید کارو آماتیس (custom path text-look)
+      ctx.save();
+      ctx.translate(450, 480);
+
+      // baseline glow
+      const glow = ctx.createRadialGradient(0, 0, 10, 0, 0, 200);
+      glow.addColorStop(0, 'rgba(255,255,255,0.25)');
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 160, 0, Math.PI * 2);
+      ctx.fill();
+
+      // text (using canvas font fallback; if system lacks Tahoma, it uses default)
+      ctx.font = 'bold 44px Tahoma, sans-serif';
+      ctx.fillStyle = white;
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+      ctx.fillText('آوید کارو آماتیس', 0, 0);
+
+      // small subtitle ACA
+      ctx.font = 'bold 22px Tahoma, sans-serif';
+      ctx.fillStyle = gold;
+      ctx.shadowColor = 'transparent';
+      ctx.fillText('ACA', 0, 32);
+
+      ctx.restore();
+    }
+
+    // Compose
+    gradientBG();
+    glossyRing();
+    drawACA();
+    drawPersianName();
+  </script>
+</body>
+</html>
